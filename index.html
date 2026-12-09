@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYUNDAI STEEL | 콘셉트 시안</title>
+<meta name="description" content="현대제철 소개 원페이지 학습용 콘셉트 시안 (가상 데이터)">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* =========================================================
+   0. 디자인 토큰 — 색상·크기를 바꾸려면 여기만 수정
+   ========================================================= */
+:root {
+  --navy: #0B2E59;
+  --blue: #1565C0;
+  --gray-bg: #F3F5F8;
+  --text: #222;
+  --text-muted: #4A5260;   /* 흰 배경·회색 배경 모두 대비 4.5:1 이상 */
+  --line: #DDE2E8;
+  --white: #fff;
+  --max-w: 1100px;
+  --header-h: 72px;
+  --radius: 6px;
+}
+
+/* =========================================================
+   1. 기본 스타일
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+body {
+  margin: 0;
+  font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--white);
+  word-break: keep-all;
+}
+h1, h2, h3, h4, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #FFB300; outline-offset: 2px; }
+
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+.section { padding: 96px 0; }
+.section--gray { background: var(--gray-bg); }
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 200;
+  background: var(--navy); color: var(--white); padding: 10px 16px; border-radius: var(--radius);
+}
+.skip-link:focus { top: 12px; }
+
+/* 섹션 제목 + 블루 밑줄 */
+.section-title { font-size: 30px; font-weight: 700; color: var(--navy); }
+.section-title::after {
+  content: ""; display: block; width: 40px; height: 3px; background: var(--blue); margin-top: 14px;
+}
+.section-desc { color: var(--text-muted); margin-top: 16px; max-width: 640px; }
+.section-head { margin-bottom: 48px; }
+
+.btn {
+  display: inline-block; padding: 12px 28px; border: 0; border-radius: var(--radius);
+  background: var(--blue); color: var(--white); font-weight: 600; transition: background .2s;
+}
+.btn:hover { background: #0D4F9E; }
+
+/* 이미지 대체 박스 (실제 사진 미사용) */
+.ph {
+  position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 10;
+  border-radius: var(--radius); overflow: hidden; color: rgba(255,255,255,.92);
+  font-size: 14px; font-weight: 600; padding: 12px 14px;
+}
+.ph--1 { background: linear-gradient(135deg, #2B3A4F, #6B7C93 60%, #A9B6C6); }
+.ph--2 { background: linear-gradient(135deg, #3A2E2A, #8C5A3C 55%, #E08A3C); }
+.ph--3 { background: linear-gradient(135deg, #1F3B57, #3F6E96 60%, #8FB4D6); }
+.ph--4 { background: linear-gradient(135deg, #2F3338, #5B6470 55%, #9AA3AE); }
+
+/* 스크롤 등장 애니메이션 */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* =========================================================
+   2. 헤더
+   ========================================================= */
+.header {
+  position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-h);
+  background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line);
+  transition: box-shadow .2s;
+}
+.header.is-scrolled { box-shadow: 0 4px 16px rgba(11,46,89,.08); }
+.header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+.logo { font-size: 22px; font-weight: 800; letter-spacing: .02em; color: var(--navy); }
+.logo span { color: var(--blue); }
+.gnb ul { display: flex; gap: 36px; }
+.gnb a {
+  position: relative; display: block; padding: 8px 0; font-weight: 600; color: var(--text);
+}
+.gnb a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--blue); transform: scaleX(0); transition: transform .25s;
+}
+.gnb a:hover, .gnb a.is-active { color: var(--blue); }
+.gnb a.is-active::after, .gnb a:hover::after { transform: scaleX(1); }
+
+.menu-toggle {
+  display: none; width: 44px; height: 44px; border: 0; background: none; padding: 10px;
+}
+.menu-toggle span { display: block; height: 2px; background: var(--navy); margin: 5px 0; transition: .25s; }
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* =========================================================
+   3. 히어로 슬라이더
+   ========================================================= */
+.hero { position: relative; height: 80vh; min-height: 520px; margin-top: var(--header-h); overflow: hidden; color: var(--white); }
+.hero__slide {
+  position: absolute; inset: 0; opacity: 0; visibility: hidden;
+  transition: opacity 1s ease, visibility 1s;
+}
+.hero__slide.is-active { opacity: 1; visibility: visible; }
+.hero__slide--1 { background:
+  repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 2px, transparent 2px 120px),
+  radial-gradient(ellipse at 70% 40%, #6E7F94 0%, #2C3B4E 45%, #0D1622 100%); }
+.hero__slide--2 { background:
+  radial-gradient(ellipse at 75% 60%, #F29A3A 0%, #9A3E14 30%, #2A1610 65%, #0E0A09 100%); }
+.hero__slide--3 { background:
+  repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 60px),
+  linear-gradient(120deg, #0B2E59 0%, #1E4E7E 50%, #5D8DB8 100%); }
+.hero__label {
+  position: absolute; right: 24px; top: 20px; font-size: 13px; opacity: .7;
+}
+.hero__content { position: relative; height: 100%; display: flex; align-items: flex-end; padding-bottom: 72px; }
+.hero__box {
+  background: rgba(10,18,30,.62); backdrop-filter: blur(2px);
+  padding: 36px 40px 32px; max-width: 560px; border-radius: var(--radius);
+}
+.hero__box h1, .hero__box h2 { font-size: 40px; line-height: 1.3; font-weight: 700; }
+.hero__box p { margin: 14px 0 24px; font-size: 18px; color: #E4E9EF; }
+.hero__controls { display: flex; align-items: center; gap: 10px; margin-top: 28px; }
+.hero__dot {
+  width: 48px; height: 4px; padding: 0; border: 0; background: rgba(255,255,255,.45);
+  position: relative;
+}
+.hero__dot::before { content: ""; position: absolute; inset: -10px 0; } /* 클릭 영역 확대 */
+.hero__dot[aria-selected="true"] { background: var(--blue); }
+.hero__pause {
+  margin-left: 8px; width: 32px; height: 32px; border: 1px solid rgba(255,255,255,.5);
+  border-radius: 50%; background: transparent; color: var(--white); font-size: 12px; line-height: 1;
+}
+
+/* =========================================================
+   4. 회사소개
+   ========================================================= */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.about__vision { font-size: 24px; font-weight: 700; color: var(--blue); margin: 24px 0 16px; line-height: 1.45; }
+.about__text p + p { margin-top: 12px; }
+.about__text p { color: var(--text-muted); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.stat {
+  background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--blue);
+  border-radius: var(--radius); padding: 28px 24px;
+}
+.stat__num { font-size: 36px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+.stat__unit { font-size: 18px; font-weight: 600; margin-left: 4px; }
+.stat__label { margin-top: 8px; color: var(--text-muted); }
+
+/* =========================================================
+   5. 사업장
+   ========================================================= */
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card {
+  background: var(--white); border-radius: var(--radius); overflow: hidden;
+  box-shadow: 0 2px 10px rgba(11,46,89,.07); transition: transform .25s, box-shadow .25s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(11,46,89,.12); }
+.card .ph { border-radius: 0; }
+.card__body { padding: 20px 22px 24px; }
+.card__title { font-size: 19px; font-weight: 700; color: var(--navy); }
+.card__text { margin-top: 6px; color: var(--text-muted); }
+
+/* =========================================================
+   6. 제품 탭
+   ========================================================= */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 2px solid var(--line); }
+.tab {
+  border: 0; background: none; padding: 14px 22px; font-weight: 600; color: var(--text-muted);
+  border-bottom: 3px solid transparent; margin-bottom: -2px;
+}
+.tab:hover { color: var(--blue); }
+.tab[aria-selected="true"] { color: var(--blue); border-bottom-color: var(--blue); }
+.tab-panel { padding-top: 36px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; animation: fade .4s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.tab-panel h3 { font-size: 24px; color: var(--navy); margin-bottom: 12px; }
+.tab-panel__desc { color: var(--text-muted); }
+.tab-panel h4 { font-size: 16px; margin: 28px 0 12px; color: var(--navy); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { background: #E3EDF9; color: #0D4F9E; padding: 6px 14px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+.product-list { display: grid; gap: 12px; }
+.product-item {
+  display: flex; align-items: center; gap: 16px; padding: 16px 18px;
+  background: var(--gray-bg); border-radius: var(--radius); border-left: 4px solid var(--blue);
+}
+.product-item__no { font-weight: 800; color: var(--blue); font-size: 18px; }
+.product-item strong { display: block; color: var(--navy); }
+.product-item span { color: var(--text-muted); font-size: 15px; }
+
+/* =========================================================
+   7. 브랜드 배너
+   ========================================================= */
+.brand {
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 2px, transparent 2px 24px),
+    var(--navy);
+  color: var(--white); text-align: center; padding: 88px 0;
+}
+.brand h2 { font-size: 34px; font-weight: 700; }
+.brand p { margin-top: 14px; color: #D3DDEA; font-size: 18px; }
+
+/* =========================================================
+   8. 기술 (공정 스텝)
+   ========================================================= */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; counter-reset: step; }
+.step {
+  position: relative; text-align: center; background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 32px 16px 28px;
+}
+.step:not(:last-child)::after {
+  content: "→"; position: absolute; right: -15px; top: 50%; transform: translateY(-50%);
+  color: var(--blue); font-weight: 800; font-size: 20px; z-index: 1;
+}
+.step__icon {
+  width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%;
+  background: #E3EDF9; display: grid; place-items: center; font-size: 30px;
+}
+.step__no { font-size: 13px; font-weight: 700; color: var(--blue); letter-spacing: .08em; }
+.step__name { font-size: 20px; font-weight: 700; color: var(--navy); margin: 2px 0 8px; }
+.step__desc { font-size: 15px; color: var(--text-muted); }
+
+/* =========================================================
+   9. 지속가능경영
+   ========================================================= */
+.esg-card { background: var(--white); border-radius: var(--radius); padding: 36px 30px; border-top: 4px solid var(--blue); }
+.esg-card__icon { font-size: 34px; }
+.esg-card h3 { font-size: 21px; color: var(--navy); margin: 14px 0 10px; }
+.esg-card p { color: var(--text-muted); }
+.esg-card__metric { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.esg-card__metric strong { display: block; font-size: 30px; color: var(--blue); line-height: 1.2; }
+.esg-card__metric span { font-size: 15px; color: var(--text-muted); }
+
+/* =========================================================
+   10. 뉴스
+   ========================================================= */
+.news-card { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); box-shadow: none; }
+.news-card .card__body { display: flex; flex-direction: column; flex: 1; }
+.news-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.badge { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 4px; background: var(--navy); color: var(--white); }
+.badge--press { background: var(--blue); }
+.badge--esg { background: #1B6B45; }
+.news-date { font-size: 14px; color: var(--text-muted); }
+.news-card h3 { font-size: 18px; line-height: 1.45; color: var(--navy); }
+.news-card p {
+  margin-top: 10px; color: var(--text-muted);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* =========================================================
+   11. 푸터
+   ========================================================= */
+.footer { background: var(--navy); color: #D3DDEA; padding: 56px 0 32px; }
+.footer__top { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.footer .logo { color: var(--white); }
+.footer .logo span { color: #8FBCF0; }
+.footer address { font-style: normal; margin-top: 14px; line-height: 1.8; }
+.sns { display: flex; gap: 10px; }
+.sns a {
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35);
+  display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--white);
+  transition: background .2s;
+}
+.sns a:hover { background: var(--blue); border-color: var(--blue); }
+.footer__bottom {
+  margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.18);
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px;
+}
+.notice { color: #FFD27A; }
+
+/* 맨 위로 버튼 */
+.to-top {
+  position: fixed; right: 24px; bottom: 24px; z-index: 90; width: 50px; height: 50px;
+  border: 0; border-radius: 50%; background: var(--blue); color: var(--white); font-size: 20px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.2); opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: .3s;
+}
+.to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+
+/* =========================================================
+   12. 반응형
+   ========================================================= */
+@media (max-width: 1099px) {
+  .gnb ul { gap: 22px; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 767px) {
+  :root { --header-h: 60px; }
+  .section { padding: 64px 0; }
+  .section-title { font-size: 25px; }
+  .menu-toggle { display: block; }
+  .gnb {
+    position: fixed; top: var(--header-h); right: 0; bottom: 0; width: min(300px, 80vw);
+    background: var(--white); box-shadow: -8px 0 24px rgba(0,0,0,.12);
+    transform: translateX(100%); visibility: hidden; transition: transform .3s, visibility .3s;
+  }
+  .gnb.is-open { transform: none; visibility: visible; }
+  .gnb ul { flex-direction: column; gap: 0; padding: 12px 24px; }
+  .gnb a { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .gnb a::after { display: none; }
+
+  .hero { min-height: 460px; height: 72vh; }
+  .hero__content { padding: 0 0 40px; }
+  .hero__box { padding: 26px 22px; max-width: none; width: 100%; }
+  .hero__box h1, .hero__box h2 { font-size: 28px; }
+  .hero__box p { font-size: 16px; }
+
+  .about, .tab-panel, .grid-3, .grid-4, .steps { grid-template-columns: 1fr; }
+  .about { gap: 40px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat__num { font-size: 30px; }
+  .tab { padding: 12px 14px; }
+  .step { display: grid; grid-template-columns: 64px 1fr; gap: 4px 18px; text-align: left; align-items: center; padding: 20px; }
+  .step__icon { margin: 0; grid-row: span 3; }
+  .step:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -24px; transform: translateX(-50%); }
+  .steps { gap: 28px; }
+  .brand h2 { font-size: 26px; }
+}
+
+/* 모션 최소화 설정 사용자 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<!-- 01. 헤더 -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#hero" class="logo" aria-label="HYUNDAI STEEL 홈">HYUNDAI <span>STEEL</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="gnb" id="gnb" aria-label="주 메뉴">
+      <ul>
+        <li><a href="#about">회사소개</a></li>
+        <li><a href="#sites">사업장</a></li>
+        <li><a href="#products">제품</a></li>
+        <li><a href="#tech">기술</a></li>
+        <li><a href="#esg">지속가능경영</a></li>
+        <li><a href="#news">뉴스</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 02. 히어로 -->
+  <section class="hero" id="hero" aria-roledescription="carousel" aria-label="주요 메시지">
+    <div class="hero__slide hero__slide--1 is-active" role="group" aria-roledescription="slide" aria-label="1 / 3">
+      <span class="hero__label">이미지 자리 · 코일 야적장</span>
+      <div class="container hero__content">
+        <div class="hero__box">
+          <h1>철로 만드는 더 나은 내일</h1>
+          <p>소재에서 솔루션까지, 산업의 기반을 만듭니다.</p>
+          <a href="#about" class="btn">회사 알아보기</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__slide hero__slide--2" role="group" aria-roledescription="slide" aria-label="2 / 3" aria-hidden="true">
+      <span class="hero__label">이미지 자리 · 제강 공정</span>
+      <div class="container hero__content">
+        <div class="hero__box">
+          <h2>뜨거운 기술, 단단한 품질</h2>
+          <p>고로와 전기로를 아우르는 일관 생산 체계</p>
+          <a href="#tech" class="btn" tabindex="-1">공정 살펴보기</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__slide hero__slide--3" role="group" aria-roledescription="slide" aria-label="3 / 3" aria-hidden="true">
+      <span class="hero__label">이미지 자리 · 친환경 제철소</span>
+      <div class="container hero__content">
+        <div class="hero__box">
+          <h2>탄소중립을 향한 제철의 전환</h2>
+          <p>저탄소 철강으로 지속가능한 미래를 준비합니다.</p>
+          <a href="#esg" class="btn" tabindex="-1">지속가능경영 보기</a>
+        </div>
+      </div>
+    </div>
+    <div class="container" style="position:absolute; left:0; right:0; bottom:28px;">
+      <div class="hero__controls" role="tablist" aria-label="슬라이드 선택" id="heroDots"></div>
+    </div>
+  </section>
+
+  <!-- 03. 회사소개 -->
+  <section class="section" id="about">
+    <div class="container about">
+      <div class="about__text reveal">
+        <h2 class="section-title">회사소개</h2>
+        <p class="about__vision">고객과 함께 성장하는<br>글로벌 철강 솔루션 기업</p>
+        <p>현대제철은 자동차, 건설, 조선, 에너지 등 국가 기간산업에 필요한 철강 소재를 생산합니다.</p>
+        <p>고로와 전기로를 함께 운영하는 생산 체계를 바탕으로 판재부터 봉형강, 특수강까지 폭넓은 제품군을 공급합니다.</p>
+        <p>품질과 안전을 최우선으로, 탄소중립 시대에 맞는 친환경 제철 기술 개발에 힘쓰고 있습니다.</p>
+      </div>
+      <div class="stats reveal" id="stats">
+        <div class="stat"><div class="stat__num"><span data-count="1953" data-year>0</span><span class="stat__unit">년</span></div><div class="stat__label">설립 연도</div></div>
+        <div class="stat"><div class="stat__num"><span data-count="12000">0</span><span class="stat__unit">명</span></div><div class="stat__label">임직원 수</div></div>
+        <div class="stat"><div class="stat__num"><span data-count="2400">0</span><span class="stat__unit">만 톤</span></div><div class="stat__label">연간 생산능력</div></div>
+        <div class="stat"><div class="stat__num"><span data-count="4">0</span><span class="stat__unit">곳</span></div><div class="stat__label">주요 사업장</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. 사업장 -->
+  <section class="section section--gray" id="sites">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title">사업장</h2>
+        <p class="section-desc">전국 주요 거점에서 제품별 특화 생산 체계를 운영합니다.</p>
+      </div>
+      <div class="grid-4" id="siteList"></div>
+    </div>
+  </section>
+
+  <!-- 05. 제품 -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title">제품</h2>
+        <p class="section-desc">산업 현장에 꼭 맞는 철강 제품을 공급합니다.</p>
+      </div>
+      <div class="reveal">
+        <div class="tabs" role="tablist" aria-label="제품군" id="productTabs"></div>
+        <div id="productPanel" role="tabpanel" tabindex="0"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. 브랜드 배너 -->
+  <section class="brand" aria-label="브랜드 메시지">
+    <div class="container reveal">
+      <h2>대한민국 산업의 뼈대를 만듭니다</h2>
+      <p>자동차에서 초고층 빌딩까지, 우리 삶을 지탱하는 철을 만듭니다.</p>
+    </div>
+  </section>
+
+  <!-- 07. 기술 -->
+  <section class="section section--gray" id="tech">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title">기술</h2>
+        <p class="section-desc">원료에서 완제품까지, 철강이 만들어지는 5단계 공정입니다.</p>
+      </div>
+      <ol class="steps reveal" id="stepList" style="padding:0; margin:0; list-style:none;"></ol>
+    </div>
+  </section>
+
+  <!-- 08. 지속가능경영 -->
+  <section class="section" id="esg" style="background:var(--gray-bg); border-top:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title">지속가능경영</h2>
+        <p class="section-desc">환경, 안전, 상생을 경영의 핵심 가치로 삼습니다.</p>
+      </div>
+      <div class="grid-3" id="esgList"></div>
+    </div>
+  </section>
+
+  <!-- 09. 뉴스 -->
+  <section class="section" id="news">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title">뉴스</h2>
+        <p class="section-desc">현대제철의 최신 소식을 전해드립니다.</p>
+      </div>
+      <div class="grid-3" id="newsList"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 10. 푸터 -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <a href="#hero" class="logo">HYUNDAI <span>STEEL</span></a>
+        <address>
+          (가상) 인천광역시 ○○구 ○○대로 00 · 대표전화 000-0000-0000<br>
+          (가상) 서울사무소 서울특별시 ○○구 ○○로 00
+        </address>
+      </div>
+      <div class="sns" aria-label="SNS">
+        <a href="#" aria-label="유튜브 (자리)">YT</a>
+        <a href="#" aria-label="블로그 (자리)">BL</a>
+        <a href="#" aria-label="인스타그램 (자리)">IG</a>
+        <a href="#" aria-label="링크드인 (자리)">IN</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 HYUNDAI STEEL Concept. All rights reserved.</p>
+      <p class="notice">본 페이지는 학습용 콘셉트 시안이며 내용은 가상 데이터입니다.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="맨 위로 이동">↑</button>
+
+<script>
+/* =========================================================
+   데이터 — 텍스트를 바꾸려면 여기만 수정 (모두 가상 데이터)
+   ========================================================= */
+const SITES = [
+  { name: "당진제철소", product: "열연·냉연·후판·자동차강판", ph: 1 },
+  { name: "인천공장",   product: "철근·H형강·형강",          ph: 2 },
+  { name: "포항공장",   product: "H형강·중기형강·궤도레일",   ph: 3 },
+  { name: "순천공장",   product: "자동차용 냉연·도금강판",     ph: 4 },
+];
+
+const PRODUCTS = [
+  { tab: "판재", title: "판재 제품",
+    desc: "열연, 냉연, 후판 등 평평한 형태의 철강 제품으로 자동차, 조선, 가전, 산업기계 등 폭넓은 분야의 기초 소재로 쓰입니다.",
+    items: [["열연강판", "강관·구조용 소재의 기본 제품"], ["냉연강판", "표면 품질이 우수한 정밀 가공용 강판"], ["후판", "두께 6mm 이상의 선박·교량용 강판"]],
+    industries: ["조선", "자동차", "가전", "산업기계"] },
+  { tab: "봉형강", title: "봉형강 제품",
+    desc: "막대·형강 형태의 제품으로 건축물과 사회기반시설의 뼈대를 이룹니다. 내진 성능을 높인 건설용 강재를 공급합니다.",
+    items: [["철근", "콘크리트 구조물 보강용 이형봉강"], ["H형강", "초고층 빌딩·플랜트의 기둥과 보"], ["일반형강", "ㄱ·ㄷ 형강 등 다목적 구조재"]],
+    industries: ["건설", "플랜트", "토목", "인프라"] },
+  { tab: "자동차강판", title: "자동차강판",
+    desc: "가볍고 강한 고강도 강판으로 차량 경량화와 충돌 안전성을 동시에 높입니다. 차체부터 섀시까지 맞춤형 소재를 제공합니다.",
+    items: [["초고강도강(AHSS)", "경량화와 충돌 안전성 강화"], ["도금강판", "부식에 강한 외판용 소재"], ["핫스탬핑강", "고온 성형으로 강도를 높인 소재"]],
+    industries: ["완성차", "전기차", "자동차 부품"] },
+  { tab: "특수강", title: "특수강",
+    desc: "합금 원소를 더해 강도, 내마모성, 피로 수명을 높인 고부가가치 제품으로 엔진과 변속기 같은 핵심 부품에 쓰입니다.",
+    items: [["기계구조용강", "기어·샤프트 등 동력 부품"], ["베어링강", "높은 내마모성이 필요한 회전 부품"], ["스프링강", "반복 하중에 강한 현가장치 소재"]],
+    industries: ["자동차 부품", "기계", "중장비"] },
+  { tab: "강관", title: "강관",
+    desc: "속이 빈 관 형태의 제품으로 에너지 수송, 건축 구조, 자동차 부품 등에 쓰입니다.",
+    items: [["배관용 강관", "가스·수도 등 유체 수송용"], ["구조용 강관", "건축물·구조물용 각관과 원형관"], ["자동차용 강관", "경량 섀시·구동축 부품"]],
+    industries: ["에너지", "건설", "자동차"] },
+];
+
+const STEPS = [
+  { icon: "⛏️", name: "원료", desc: "철광석과 석탄을 들여와 쌓아 둡니다." },
+  { icon: "🔥", name: "제선", desc: "고로에서 철광석을 녹여 쇳물을 만듭니다." },
+  { icon: "⚗️", name: "제강", desc: "불순물을 제거하고 성분을 조정합니다." },
+  { icon: "🧱", name: "연주", desc: "쇳물을 굳혀 슬래브·빌릿을 만듭니다." },
+  { icon: "⚙️", name: "압연", desc: "눌러 늘려 강판·형강 제품을 완성합니다." },
+];
+
+const ESG = [
+  { icon: "🌱", title: "탄소중립", desc: "전기로 확대와 수소 활용 기술로 저탄소 철강 생산 체계를 준비합니다.", metric: "2050", unit: "탄소중립 목표 연도 (가상)" },
+  { icon: "🦺", title: "안전·환경", desc: "모든 작업장에서 안전을 최우선으로 하고, 대기·수질 관리를 강화합니다.", metric: "30%", unit: "사업장 배출 저감 목표 (가상)" },
+  { icon: "🤝", title: "동반성장", desc: "협력사와 기술·금융 지원을 나누며 함께 성장하는 생태계를 만듭니다.", metric: "500+", unit: "협력사 지원 프로그램 참여사 (가상)" },
+];
+
+const NEWS = [
+  { date: "2026.12.04", cat: "보도자료", type: "press", title: "고강도 자동차강판 신제품 개발 완료", summary: "차체 경량화에 기여하는 차세대 초고강도 강판 개발을 마치고 완성차 업체와 양산 적용을 협의하고 있습니다." },
+  { date: "2026.11.27", cat: "ESG",     type: "esg",   title: "제철소 에너지 효율 개선 프로젝트 착수", summary: "부생가스 재활용 설비를 확대해 공정 에너지 사용량을 줄이는 프로젝트를 시작했습니다." },
+  { date: "2026.11.20", cat: "공지",     type: "",      title: "2026 하반기 신입사원 채용 안내",       summary: "생산, 연구개발, 경영지원 등 전 부문에서 하반기 신입사원을 모집합니다. 자세한 내용은 채용 페이지를 확인하세요." },
+  { date: "2026.11.12", cat: "보도자료", type: "press", title: "내진용 H형강 대형 건설 현장 공급",     summary: "초고층 복합시설 현장에 내진 성능을 강화한 H형강을 공급하며 건설용 강재 시장을 넓히고 있습니다." },
+  { date: "2026.11.05", cat: "ESG",     type: "esg",   title: "협력사 안전 역량 강화 워크숍 개최",     summary: "협력사 안전관리자 100여 명이 참여한 가운데 현장 위험 요인 개선 사례를 공유했습니다." },
+  { date: "2026.10.29", cat: "공지",     type: "",      title: "3분기 실적 발표 일정 안내",           summary: "3분기 경영 실적 발표회를 온라인으로 진행합니다. 발표 자료는 투자정보 페이지에 게시될 예정입니다." },
+];
+
+/* =========================================================
+   렌더링
+   ========================================================= */
+const $ = (sel) => document.querySelector(sel);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+$("#siteList").innerHTML = SITES.map(s => `
+  <article class="card reveal">
+    <div class="ph ph--${s.ph}" role="img" aria-label="${s.name} 이미지 자리">${s.name} 전경</div>
+    <div class="card__body">
+      <h3 class="card__title">${s.name}</h3>
+      <p class="card__text">${s.product}</p>
+    </div>
+  </article>`).join("");
+
+$("#stepList").innerHTML = STEPS.map((s, i) => `
+  <li class="step">
+    <div class="step__icon" aria-hidden="true">${s.icon}</div>
+    <div class="step__no">STEP ${String(i + 1).padStart(2, "0")}</div>
+    <h3 class="step__name">${s.name}</h3>
+    <p class="step__desc">${s.desc}</p>
+  </li>`).join("");
+
+$("#esgList").innerHTML = ESG.map(e => `
+  <article class="esg-card reveal">
+    <div class="esg-card__icon" aria-hidden="true">${e.icon}</div>
+    <h3>${e.title}</h3>
+    <p>${e.desc}</p>
+    <div class="esg-card__metric"><strong>${e.metric}</strong><span>${e.unit}</span></div>
+  </article>`).join("");
+
+$("#newsList").innerHTML = NEWS.map((n, i) => `
+  <article class="card news-card reveal">
+    <div class="ph ph--${(i % 4) + 1}" role="img" aria-label="뉴스 이미지 자리">NEWS</div>
+    <div class="card__body">
+      <div class="news-meta">
+        <span class="badge ${n.type ? "badge--" + n.type : ""}">${n.cat}</span>
+        <time class="news-date" datetime="${n.date.replace(/\./g, "-")}">${n.date}</time>
+      </div>
+      <h3>${n.title}</h3>
+      <p>${n.summary}</p>
+    </div>
+  </article>`).join("");
+
+/* ---------- 제품 탭 (좌우 화살표 키 지원) ---------- */
+const tabWrap = $("#productTabs");
+const panel = $("#productPanel");
+tabWrap.innerHTML = PRODUCTS.map((p, i) =>
+  `<button class="tab" role="tab" id="tab-${i}" aria-controls="productPanel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${p.tab}</button>`
+).join("");
+const tabs = [...tabWrap.querySelectorAll(".tab")];
+
+function selectTab(i, focus) {
+  tabs.forEach((t, j) => {
+    t.setAttribute("aria-selected", j === i);
+    t.tabIndex = j === i ? 0 : -1;
+  });
+  const p = PRODUCTS[i];
+  panel.setAttribute("aria-labelledby", tabs[i].id);
+  panel.innerHTML = `
+    <div class="tab-panel">
+      <div>
+        <h3>${p.title}</h3>
+        <p class="tab-panel__desc">${p.desc}</p>
+        <h4>주요 적용 산업</h4>
+        <div class="tags">${p.industries.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+      </div>
+      <div>
+        <h4 style="margin-top:0">대표 제품</h4>
+        <ul class="product-list">${p.items.map((it, k) => `
+          <li class="product-item"><span class="product-item__no">0${k + 1}</span>
+            <div><strong>${it[0]}</strong><span>${it[1]}</span></div></li>`).join("")}
+        </ul>
+      </div>
+    </div>`;
+  if (focus) tabs[i].focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => selectTab(i));
+  t.addEventListener("keydown", (e) => {
+    const map = { ArrowRight: 1, ArrowLeft: -1 };
+    if (e.key in map) { e.preventDefault(); selectTab((i + map[e.key] + tabs.length) % tabs.length, true); }
+    if (e.key === "Home") { e.preventDefault(); selectTab(0, true); }
+    if (e.key === "End")  { e.preventDefault(); selectTab(tabs.length - 1, true); }
+  });
+});
+selectTab(0);
+
+/* ---------- 히어로 슬라이더 ---------- */
+const slides = [...document.querySelectorAll(".hero__slide")];
+const dotWrap = $("#heroDots");
+dotWrap.innerHTML = slides.map((_, i) =>
+  `<button class="hero__dot" role="tab" aria-label="${i + 1}번 슬라이드" aria-selected="${i === 0}"></button>`
+).join("") + `<button class="hero__pause" id="heroPause" aria-label="자동 재생 정지">❚❚</button>`;
+const dots = [...dotWrap.querySelectorAll(".hero__dot")];
+const pauseBtn = $("#heroPause");
+let current = 0, timer = null, playing = !reduceMotion;
+
+function goTo(i) {
+  slides[current].classList.remove("is-active");
+  slides[current].setAttribute("aria-hidden", "true");
+  slides[current].querySelectorAll("a").forEach(a => a.tabIndex = -1);
+  dots[current].setAttribute("aria-selected", "false");
+  current = (i + slides.length) % slides.length;
+  slides[current].classList.add("is-active");
+  slides[current].removeAttribute("aria-hidden");
+  slides[current].querySelectorAll("a").forEach(a => a.removeAttribute("tabindex"));
+  dots[current].setAttribute("aria-selected", "true");
+}
+function start() { stop(); if (playing) timer = setInterval(() => goTo(current + 1), 5000); }
+function stop()  { clearInterval(timer); timer = null; }
+function updatePauseBtn() {
+  pauseBtn.textContent = playing ? "❚❚" : "▶";
+  pauseBtn.setAttribute("aria-label", playing ? "자동 재생 정지" : "자동 재생 시작");
+}
+dots.forEach((d, i) => d.addEventListener("click", () => { goTo(i); start(); }));
+pauseBtn.addEventListener("click", () => { playing = !playing; updatePauseBtn(); start(); });
+const hero = $("#hero");
+hero.addEventListener("mouseenter", stop);
+hero.addEventListener("mouseleave", start);
+hero.addEventListener("focusin", stop);
+hero.addEventListener("focusout", start);
+updatePauseBtn();
+start();
+
+/* ---------- 숫자 카운트업 ---------- */
+function countUp(el) {
+  const target = +el.dataset.count;
+  const isYear = el.hasAttribute("data-year");          // 연도는 쉼표 없이 표시
+  const fmt = (n) => isYear ? String(n) : n.toLocaleString();
+  if (reduceMotion) { el.textContent = fmt(target); return; }
+  const dur = 1600, t0 = performance.now();
+  const tick = (now) => {
+    const p = Math.min((now - t0) / dur, 1);
+    el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+const statsObs = new IntersectionObserver((entries, obs) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll("[data-count]").forEach(countUp);
+    obs.unobserve(e.target);
+  });
+}, { threshold: 0.4 });
+statsObs.observe($("#stats"));
+
+/* ---------- 스크롤 등장 애니메이션 ---------- */
+const revealObs = new IntersectionObserver((entries, obs) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
+
+/* ---------- 현재 섹션 메뉴 강조 ---------- */
+const navLinks = [...document.querySelectorAll(".gnb a")];
+const sectionObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    navLinks.forEach(a => {
+      const on = a.getAttribute("href") === "#" + e.target.id;
+      a.classList.toggle("is-active", on);
+      on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+    });
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+["hero", "about", "sites", "products", "tech", "esg", "news"].forEach(id => sectionObs.observe(document.getElementById(id)));
+
+/* ---------- 헤더 그림자 · 맨 위로 버튼 ---------- */
+const header = $("#header"), toTop = $("#toTop");
+window.addEventListener("scroll", () => {
+  const y = window.scrollY;
+  header.classList.toggle("is-scrolled", y > 10);
+  toTop.classList.toggle("is-visible", y > 600);
+}, { passive: true });
+toTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  $(".logo").focus();
+});
+
+/* ---------- 모바일 햄버거 메뉴 ---------- */
+const menuToggle = $("#menuToggle"), gnb = $("#gnb");
+function setMenu(open) {
+  gnb.classList.toggle("is-open", open);
+  menuToggle.setAttribute("aria-expanded", open);
+  menuToggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+}
+menuToggle.addEventListener("click", () => setMenu(!gnb.classList.contains("is-open")));
+navLinks.forEach(a => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && gnb.classList.contains("is-open")) { setMenu(false); menuToggle.focus(); }
+});
+</script>
+</body>
+</html>
